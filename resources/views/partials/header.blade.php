@@ -25,6 +25,10 @@
                 <li class="nav-item">
                     <a href="{{ url('/about') }}" class="nav-link {{ Request::is('about') ? 'active fw-bold' : '' }} text-muted">ABOUT</a>
                 </li>
+
+                <li class="nav-item">
+                    <a href="{{ url('/login') }}" class="nav-link {{ Request::is('login') ? 'active fw-bold' : '' }} text-muted">LOGIN</a>
+                </li>
             </ul>
         </div>
     </div>

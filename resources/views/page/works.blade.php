@@ -38,11 +38,18 @@
 
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
         @forelse($works as $work)
+            @php
+                $posterUrl = $work->nama_file_gambar
+                    ? (str_starts_with($work->nama_file_gambar, 'http')
+                        ? $work->nama_file_gambar
+                        : asset('images/' . basename($work->nama_file_gambar)))
+                    : '';
+            @endphp
             <div class="col fade-in-up">
                 <a href="{{ route('project.detail', $work->id) }}" class="text-decoration-none">
                     <div class="card bg-transparent border-0 h-100 poster-card" style="cursor: pointer;">
                         <div class="overflow-hidden position-relative rounded-3 shadow-sm" style="aspect-ratio: 2/3;">
-                            <img src="{{ asset('images/' . $work->nama_file_gambar) }}"
+                            <img src="{{ $posterUrl }}"
                                 class="img-fluid w-100 h-100 object-fit-cover"
                                 style="transition: transform 0.4s ease, filter 0.4s ease;"
                                 onmouseover="this.style.transform='scale(1.08)'; this.style.filter='brightness(0.7)';"

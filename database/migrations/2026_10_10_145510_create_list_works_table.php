@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('judul_anime');
             $table->string('tipe');
-            $table->integer('tahun_rilis');
+            $table->date('tahun_rilis');
             $table->string('genre_utama');
             $table->string('sumber_adaptasi');
             $table->string('sutradara');

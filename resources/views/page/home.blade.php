@@ -40,9 +40,16 @@
         </div>
         <div class="d-flex flex-nowrap overflow-x-auto" style="padding-top: 2rem;">
             @foreach ($works as $work)
+                @php
+                    $workPoster = $work->nama_file_gambar
+                        ? (str_starts_with($work->nama_file_gambar, 'http')
+                            ? $work->nama_file_gambar
+                            : asset('images/' . basename($work->nama_file_gambar)))
+                        : '';
+                @endphp
                 <div class="col-4 col-md-2 mx-2 card-container">
                     <div class="card h-100 box-shadow">
-                        <img src="images/{{ $work->nama_file_gambar }}" class="card-img-top" alt="{{ $work->title }} Poster" style="object-fit: cover; height: 100%;">
+                        <img src="{{ $workPoster }}" class="card-img-top" alt="{{ $work->judul_anime }} Poster" style="object-fit: cover; height: 100%;">
                     </div>
                 </div>
             @endforeach
@@ -89,57 +96,20 @@
         <div class="row justify-content-center">
             <div class="col-12 col-lg-10">
                 <div class="d-flex align-items-center mb-4">
-                    <h2 class="fw-bold text-primary mb-0">NEWS</h2>
+                    <h2 class="fw-bold text-primary mb-0">EVENT</h2>
                 </div>
-
                 <div class="list-group list-group-flush border-top border-bottom">
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
-                        <div>
-                            <h6 class="fw-bold text-dark mb-1">We will participate in the "Entertainment Industry Research Expo Vol.2" on August 31, 2026!</h6>
-                            <small class="text-muted">2026.08.24</small>
-                        </div>
-                        <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
-                        <div>
-                            <h6 class="fw-bold text-dark mb-1">Notice regarding management enhancement and 2nd batch recruitment for animation studio "FLINT BASE"</h6>
-                            <small class="text-muted">2026.08.21</small>
-                        </div>
-                        <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
-                        <div>
-                            <h6 class="fw-bold text-dark mb-1">[Important Warning] Please beware of suspicious emails impersonating our company name</h6>
-                            <small class="text-muted">2026.08.18</small>
-                        </div>
-                        <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
-                        <div>
-                            <h6 class="fw-bold text-dark mb-1">[Career Recruitment] Career mid-service recruitment has started for 7 job types!</h6>
-                            <small class="text-muted">2026.07.31</small>
-                        </div>
-                        <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
-                        <div>
-                            <h6 class="fw-bold text-dark mb-1">ANIME EXPO 2026 Event Report Published!</h6>
-                            <small class="text-muted">2026.07.24</small>
-                        </div>
-                        <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
-                    </a>
-
-                    <a href="#" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
-                        <div>
-                            <h6 class="fw-bold text-dark mb-1">[2027 New Graduate Recruitment] Entry applications are now closed</h6>
-                            <small class="text-muted">2026.05.15</small>
-                        </div>
-                        <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
-                    </a>
+                    @forelse ($newsList as $item)
+                        <a href="{{ $item->link }}" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action py-3 px-0 d-flex justify-content-between align-items-center border-bottom text-decoration-none">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">{{ $item->nama }}</h6>
+                                <small class="text-muted">{{ $item->tanggal_event->format('Y.m.d') }}</small>
+                            </div>
+                            <i class="bi bi-play-fill text-primary fs-5 ms-3"></i>
+                        </a>
+                    @empty
+                        <div class="py-3 text-center text-muted">No news available.</div>
+                    @endforelse
                 </div>
             </div>
         </div>

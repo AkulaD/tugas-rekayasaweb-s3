@@ -1,10 +1,75 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 250px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-right: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    border-left: 4px solid #1e4fa3;
+    padding-left: 12px;
+}
+
+.sidebar-brand-title {
+    color: #1e4fa3;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-nav .nav-link {
+    color: #495057;
+    font-weight: 500;
+    padding: 0.65rem 1rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+}
+
+.sidebar-nav .nav-link:hover {
+    background-color: #f1f5fb;
+    color: #1e4fa3;
+}
+
+.sidebar-nav .nav-link.active {
+    background-color: #1e4fa3;
+    color: #ffffff;
+}
+
+.admin-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.btn-a1 {
+    background-color: #1e4fa3;
+    border-color: #1e4fa3;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-a1:hover {
+    background-color: #163d82;
+    border-color: #163d82;
+    color: #ffffff;
 }
