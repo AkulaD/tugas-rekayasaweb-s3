@@ -8,12 +8,7 @@
         <p class="text-muted small mb-0">Manage company announcements, news updates, and event reports.</p>
     </div>
     <div>
-        <button
-            type="button"
-            class="btn btn-a1 btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
-            data-bs-toggle="modal"
-            data-bs-target="#addEventModal"
-        >
+        <button type="button" class="btn btn-a1 btn-sm px-3 py-2 d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addEventModal">
             <i class="bi bi-plus-lg"></i>
             <span>Add Event / News</span>
         </button>
@@ -34,13 +29,7 @@
             <div class="col-md-7">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        class="form-control"
-                        value="<?php echo e(request('search')); ?>"
-                        placeholder="Search event or news title..."
-                    >
+                    <input type="text" id="searchInput" class="form-control" value="<?php echo e(request('search')); ?>" placeholder="Search event or news title...">
                 </div>
             </div>
             <div class="col-md-4">
@@ -106,28 +95,11 @@
                             </td>
                             <td class="text-end pe-4">
                                 <div class="d-inline-flex gap-1">
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-1 btn-edit-event"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editEventModal"
-                                        data-url="<?php echo e(route('admin.events.update', $event->id)); ?>"
-                                        data-nama="<?php echo e($event->nama); ?>"
-                                        data-type="<?php echo e($event->type); ?>"
-                                        data-tanggal="<?php echo e($event->tanggal_event ? $event->tanggal_event->format('Y-m-d') : ''); ?>"
-                                        data-link="<?php echo e($event->link); ?>"
-                                    >
+                                    <button type="button" class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-1 btn-edit-event" data-bs-toggle="modal" data-bs-target="#editEventModal" data-url="<?php echo e(route('admin.events.update', $event->id)); ?>" data-nama="<?php echo e($event->nama); ?>" data-type="<?php echo e($event->type); ?>" data-tanggal="<?php echo e($event->tanggal_event ? $event->tanggal_event->format('Y-m-d') : ''); ?>" data-link="<?php echo e($event->link); ?>">
                                         <i class="bi bi-pencil-square"></i>
                                         <span>Edit</span>
                                     </button>
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 btn-delete-event"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteEventModal"
-                                        data-url="<?php echo e(route('admin.events.destroy', $event->id)); ?>"
-                                        data-nama="<?php echo e($event->nama); ?>"
-                                    >
+                                    <button type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 btn-delete-event" data-bs-toggle="modal" data-bs-target="#deleteEventModal" data-url="<?php echo e(route('admin.events.destroy', $event->id)); ?>" data-nama="<?php echo e($event->nama); ?>">
                                         <i class="bi bi-trash"></i>
                                         <span>Delete</span>
                                     </button>
@@ -178,14 +150,7 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Title</label>
-                        <input
-                            type="text"
-                            name="nama"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'create' ? old('nama') : ''); ?>"
-                            placeholder="Example: ANIME EXPO 2026 Event Report"
-                            required
-                        >
+                        <input type="text" name="nama" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('nama') : ''); ?>" placeholder="Example: ANIME EXPO 2026 Event Report" required>
                     </div>
 
                     <div class="row g-3 mb-3">
@@ -199,26 +164,13 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Event / News Date</label>
-                            <input
-                                type="date"
-                                name="tanggal_event"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'create' ? old('tanggal_event') : date('Y-m-d')); ?>"
-                                required
-                            >
+                            <input type="date" name="tanggal_event" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('tanggal_event') : date('Y-m-d')); ?>" required>
                         </div>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">External Link URL</label>
-                        <input
-                            type="url"
-                            name="link"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'create' ? old('link') : ''); ?>"
-                            placeholder="https://example.com/news/article-slug"
-                            required
-                        >
+                        <input type="url" name="link" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('link') : ''); ?>" placeholder="https://example.com/news/article-slug" required>
                     </div>
                 </div>
                 <div class="modal-footer border-top">
@@ -256,14 +208,7 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Title</label>
-                        <input
-                            type="text"
-                            name="nama"
-                            id="editNamaInput"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'edit' ? old('nama') : ''); ?>"
-                            required
-                        >
+                        <input type="text" name="nama" id="editNamaInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('nama') : ''); ?>" required>
                     </div>
 
                     <div class="row g-3 mb-3">
@@ -277,27 +222,13 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Event / News Date</label>
-                            <input
-                                type="date"
-                                name="tanggal_event"
-                                id="editTanggalInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'edit' ? old('tanggal_event') : ''); ?>"
-                                required
-                            >
+                            <input type="date" name="tanggal_event" id="editTanggalInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('tanggal_event') : ''); ?>" required>
                         </div>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">External Link URL</label>
-                        <input
-                            type="url"
-                            name="link"
-                            id="editLinkInput"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'edit' ? old('link') : ''); ?>"
-                            required
-                        >
+                        <input type="url" name="link" id="editLinkInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('link') : ''); ?>" required>
                     </div>
                 </div>
                 <div class="modal-footer border-top">

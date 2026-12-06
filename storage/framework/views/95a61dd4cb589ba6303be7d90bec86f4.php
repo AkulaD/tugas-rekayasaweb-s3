@@ -56,7 +56,7 @@
     <div class="login-card">
         <div class="brand-accent">
             <h4 class="brand-title">A-1 PICTURES</h4>
-            <p class="text-muted small mb-0">Administrator Control Panel</p>
+            <p class="text-muted small mb-0">Administrator Control Panel (isi akun default sesuai placeholder)</p>
         </div>
 
         <?php if(session('status')): ?>
@@ -77,42 +77,26 @@
             <?php echo csrf_field(); ?>
             <div class="mb-3">
                 <label for="email" class="form-label small fw-semibold text-secondary">Email Administrator</label>
-                <input
-                    type="email"
-                    class="form-control <?php $__errorArgs = ['email'];
+                <input type="email" class="form-control <?php $__errorArgs = ['email'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?> is-invalid <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
-unset($__errorArgs, $__bag); ?>"
-                    id="email"
-                    name="email"
-                    value="<?php echo e(old('email')); ?>"
-                    placeholder="admin@a1pictures.com"
-                    required
-                    autofocus
-                >
+unset($__errorArgs, $__bag); ?>" id="email" name="email" value="<?php echo e(old('email')); ?>" placeholder="Masukkan email (admin@a1pictures.com)" required autofocus>
             </div>
 
             <div class="mb-4">
                 <label for="password" class="form-label small fw-semibold text-secondary">Password</label>
-                <input
-                    type="password"
-                    class="form-control <?php $__errorArgs = ['password'];
+                <input type="password" class="form-control <?php $__errorArgs = ['password'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?> is-invalid <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
-unset($__errorArgs, $__bag); ?>"
-                    id="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    required
-                >
+unset($__errorArgs, $__bag); ?>" id="password" name="password" placeholder="Masukkan password (admin123)"required>
             </div>
 
             <button type="submit" class="btn btn-a1 w-100 mb-3">MASUK KE DASHBOARD</button>

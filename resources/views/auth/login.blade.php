@@ -56,7 +56,7 @@
     <div class="login-card">
         <div class="brand-accent">
             <h4 class="brand-title">A-1 PICTURES</h4>
-            <p class="text-muted small mb-0">Administrator Control Panel</p>
+            <p class="text-muted small mb-0">Administrator Control Panel (isi akun default sesuai placeholder)</p>
         </div>
 
         @if (session('status'))
@@ -75,28 +75,12 @@
             @csrf
             <div class="mb-3">
                 <label for="email" class="form-label small fw-semibold text-secondary">Email Administrator</label>
-                <input
-                    type="email"
-                    class="form-control @error('email') is-invalid @enderror"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    placeholder="admin@a1pictures.com"
-                    required
-                    autofocus
-                >
+                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="Masukkan email (admin@a1pictures.com)" required autofocus>
             </div>
 
             <div class="mb-4">
                 <label for="password" class="form-label small fw-semibold text-secondary">Password</label>
-                <input
-                    type="password"
-                    class="form-control @error('password') is-invalid @enderror"
-                    id="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    required
-                >
+                <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Masukkan password (admin123)"required>
             </div>
 
             <button type="submit" class="btn btn-a1 w-100 mb-3">MASUK KE DASHBOARD</button>

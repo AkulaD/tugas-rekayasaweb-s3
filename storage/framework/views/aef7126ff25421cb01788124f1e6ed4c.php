@@ -8,21 +8,11 @@
         <p class="text-muted small mb-0">Catalog list of anime and A-1 Pictures productions.</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a
-            id="downloadPdfBtn"
-            href="<?php echo e(route('admin.projects.pdf', request()->query())); ?>"
-            target="_blank"
-            class="btn btn-outline-danger btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
-        >
+        <a id="downloadPdfBtn" href="<?php echo e(route('admin.projects.pdf', request()->query())); ?>" target="_blank" class="btn btn-outline-danger btn-sm px-3 py-2 d-inline-flex align-items-center gap-2">
             <i class="bi bi-file-earmark-pdf"></i>
             <span>Download PDF</span>
         </a>
-        <button
-            type="button"
-            class="btn btn-a1 btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
-            data-bs-toggle="modal"
-            data-bs-target="#addProjectModal"
-        >
+        <button type="button" class="btn btn-a1 btn-sm px-3 py-2 d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addProjectModal">
             <i class="bi bi-plus-lg"></i>
             <span>Add Project</span>
         </button>
@@ -43,23 +33,14 @@
             <div class="col-md-5">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        class="form-control"
-                        value="<?php echo e(request('search')); ?>"
-                        placeholder="Search anime title..."
-                    >
+                    <input type="text" id="searchInput" class="form-control" value="<?php echo e(request('search')); ?>" placeholder="Search anime title...">
                 </div>
             </div>
             <div class="col-md-3">
                 <select id="tipeFilter" class="form-select form-select-sm">
                     <option value="">All Types</option>
                     <?php $__currentLoopData = $tipes; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $tipe): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                        <option value="<?php echo e($tipe); ?>" <?php echo e(request('tipe') === $tipe ? 'selected' : ''); ?>>
-                            <?php echo e($tipe); ?>
-
-                        </option>
+                        <option value="<?php echo e($tipe); ?>" <?php echo e(request('tipe') === $tipe ? 'selected' : ''); ?>><?php echo e($tipe); ?></option>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </select>
             </div>
@@ -67,10 +48,7 @@
                 <select id="musimFilter" class="form-select form-select-sm">
                     <option value="">All Seasons</option>
                     <?php $__currentLoopData = ['Winter', 'Spring', 'Summer', 'Fall']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $musim): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                        <option value="<?php echo e($musim); ?>" <?php echo e(request('musim') === $musim ? 'selected' : ''); ?>>
-                            <?php echo e($musim); ?>
-
-                        </option>
+                        <option value="<?php echo e($musim); ?>" <?php echo e(request('musim') === $musim ? 'selected' : ''); ?>><?php echo e($musim); ?></option>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </select>
             </div>
@@ -116,12 +94,7 @@
                             </td>
                             <td>
                                 <?php if($posterUrl): ?>
-                                    <img
-                                        src="<?php echo e($posterUrl); ?>"
-                                        alt="<?php echo e($project->judul_anime); ?>"
-                                        class="rounded border"
-                                        style="width: 46px; height: 62px; object-fit: cover;"
-                                    >
+                                    <img src="<?php echo e($posterUrl); ?>" alt="<?php echo e($project->judul_anime); ?>" class="rounded border" style="width: 46px; height: 62px; object-fit: cover;">
                                 <?php else: ?>
                                     <div class="rounded border bg-light d-flex align-items-center justify-content-center text-muted" style="width: 46px; height: 62px;">
                                         <i class="bi bi-image"></i>
@@ -141,33 +114,11 @@
                             </td>
                             <td class="text-end pe-4">
                                 <div class="d-inline-flex gap-1">
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-1 btn-edit-project"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editProjectModal"
-                                        data-url="<?php echo e(route('admin.projects.update', $project->id)); ?>"
-                                        data-judul="<?php echo e($project->judul_anime); ?>"
-                                        data-tipe="<?php echo e($project->tipe); ?>"
-                                        data-tahun="<?php echo e($project->tahun_rilis ? $project->tahun_rilis->format('Y-m-d') : ''); ?>"
-                                        data-genre="<?php echo e($project->genre_utama); ?>"
-                                        data-sumber="<?php echo e($project->sumber_adaptasi); ?>"
-                                        data-sutradara="<?php echo e($project->sutradara); ?>"
-                                        data-episode="<?php echo e($project->jumlah_episode); ?>"
-                                        data-musim="<?php echo e($project->musim_rilis); ?>"
-                                        data-poster="<?php echo e($posterUrl ?? ''); ?>"
-                                    >
+                                    <button type="button" class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-1 btn-edit-project" data-bs-toggle="modal" data-bs-target="#editProjectModal" data-url="<?php echo e(route('admin.projects.update', $project->id)); ?>" data-judul="<?php echo e($project->judul_anime); ?>" data-tipe="<?php echo e($project->tipe); ?>" data-tahun="<?php echo e($project->tahun_rilis ? $project->tahun_rilis->format('Y-m-d') : ''); ?>" data-genre="<?php echo e($project->genre_utama); ?>" data-sumber="<?php echo e($project->sumber_adaptasi); ?>" data-sutradara="<?php echo e($project->sutradara); ?>" data-episode="<?php echo e($project->jumlah_episode); ?>" data-musim="<?php echo e($project->musim_rilis); ?>" data-poster="<?php echo e($posterUrl ?? ''); ?>">
                                         <i class="bi bi-pencil-square"></i>
                                         <span>Edit</span>
                                     </button>
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 btn-delete-project"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteProjectModal"
-                                        data-url="<?php echo e(route('admin.projects.destroy', $project->id)); ?>"
-                                        data-judul="<?php echo e($project->judul_anime); ?>"
-                                    >
+                                    <button type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 btn-delete-project" data-bs-toggle="modal" data-bs-target="#deleteProjectModal" data-url="<?php echo e(route('admin.projects.destroy', $project->id)); ?>" data-judul="<?php echo e($project->judul_anime); ?>">
                                         <i class="bi bi-trash"></i>
                                         <span>Delete</span>
                                     </button>
@@ -218,14 +169,7 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Anime Title</label>
-                        <input
-                            type="text"
-                            name="judul_anime"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'create' ? old('judul_anime') : ''); ?>"
-                            placeholder="Example: 86 EIGHTY-SIX"
-                            required
-                        >
+                        <input type="text" name="judul_anime" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('judul_anime') : ''); ?>" placeholder="Example: 86 EIGHTY-SIX" required>
                     </div>
 
                     <div class="row g-3 mb-3">
@@ -234,14 +178,7 @@
                             <select name="tipe" class="form-select" required>
                                 <option value="">Select Type</option>
                                 <?php $__currentLoopData = ['TV Series', 'Movie', 'Promo Video', 'OVA', 'Special']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $opsiTipe): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <option
-                                        value="<?php echo e($opsiTipe); ?>"
-                                        <?php echo e(old('_form_mode') === 'create' && old('tipe') === $opsiTipe ? 'selected' : ''); ?>
-
-                                    >
-                                        <?php echo e($opsiTipe); ?>
-
-                                    </option>
+                                    <option value="<?php echo e($opsiTipe); ?>" <?php echo e(old('_form_mode') === 'create' && old('tipe') === $opsiTipe ? 'selected' : ''); ?>><?php echo e($opsiTipe); ?></option>
                                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             </select>
                         </div>
@@ -250,94 +187,42 @@
                             <select name="musim_rilis" id="addMusimSelect" class="form-select" required>
                                 <option value="">Select Season</option>
                                 <?php $__currentLoopData = ['Winter', 'Spring', 'Summer', 'Fall']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $opsiMusim): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <option
-                                        value="<?php echo e($opsiMusim); ?>"
-                                        <?php echo e(old('_form_mode') === 'create' && old('musim_rilis') === $opsiMusim ? 'selected' : ''); ?>
-
-                                    >
-                                        <?php echo e($opsiMusim); ?>
-
-                                    </option>
+                                    <option value="<?php echo e($opsiMusim); ?>" <?php echo e(old('_form_mode') === 'create' && old('musim_rilis') === $opsiMusim ? 'selected' : ''); ?>><?php echo e($opsiMusim); ?></option>
                                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             </select>
                             <div class="form-text small" id="addSeasonPreview">Saved format: -</div>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Release Date (dd-mm-yyyy)</label>
-                            <input
-                                type="date"
-                                name="tahun_rilis"
-                                id="addTahunInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'create' ? old('tahun_rilis') : date('Y-m-d')); ?>"
-                                min="1990-01-01"
-                                max="2099-12-31"
-                                required
-                            >
+                            <input type="date" name="tahun_rilis" id="addTahunInput" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('tahun_rilis') : date('Y-m-d')); ?>" min="1990-01-01" max="2099-12-31" required>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Main Genre</label>
-                            <input
-                                type="text"
-                                name="genre_utama"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'create' ? old('genre_utama') : ''); ?>"
-                                placeholder="Example: Action, Mecha, Drama"
-                                required
-                            >
+                            <input type="text" name="genre_utama" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('genre_utama') : ''); ?>" placeholder="Example: Action, Mecha, Drama" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Adaptation Source</label>
-                            <input
-                                type="text"
-                                name="sumber_adaptasi"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'create' ? old('sumber_adaptasi') : ''); ?>"
-                                placeholder="Example: Light Novel / Manga / Original"
-                                required
-                            >
+                            <input type="text" name="sumber_adaptasi" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('sumber_adaptasi') : ''); ?>" placeholder="Example: Light Novel / Manga / Original" required>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-8">
                             <label class="form-label small fw-semibold">Director</label>
-                            <input
-                                type="text"
-                                name="sutradara"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'create' ? old('sutradara') : ''); ?>"
-                                placeholder="Example: Toshimasa Ishii"
-                                required
-                            >
+                            <input type="text" name="sutradara" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('sutradara') : ''); ?>" placeholder="Example: Toshimasa Ishii" required>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Episode Count</label>
-                            <input
-                                type="number"
-                                name="jumlah_episode"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'create' ? old('jumlah_episode') : 12); ?>"
-                                min="1"
-                                max="5000"
-                                required
-                            >
+                            <input type="number" name="jumlah_episode" class="form-control" value="<?php echo e(old('_form_mode') === 'create' ? old('jumlah_episode') : 12); ?>" min="1" max="5000" required>
                         </div>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">Upload Poster (JPG, PNG, WEBP, Max. 2MB)</label>
-                        <input
-                            type="file"
-                            name="nama_file_gambar"
-                            id="addPosterInput"
-                            class="form-control"
-                            accept="image/jpeg,image/png,image/webp"
-                            required
-                        >
+                        <input type="file" name="nama_file_gambar" id="addPosterInput" class="form-control" accept="image/jpeg,image/png,image/webp" required>
                         <div id="addPosterPreviewWrap" class="mt-2 d-none">
                             <img id="addPosterPreview" src="" alt="Poster Preview" class="rounded border" style="height: 110px; object-fit: cover;">
                         </div>
@@ -379,14 +264,7 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Anime Title</label>
-                        <input
-                            type="text"
-                            name="judul_anime"
-                            id="editJudulInput"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'edit' ? old('judul_anime') : ''); ?>"
-                            required
-                        >
+                        <input type="text" name="judul_anime" id="editJudulInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('judul_anime') : ''); ?>" required>
                     </div>
 
                     <div class="row g-3 mb-3">
@@ -395,14 +273,7 @@
                             <select name="tipe" id="editTipeInput" class="form-select" required>
                                 <option value="">Select Type</option>
                                 <?php $__currentLoopData = ['TV Series', 'Movie', 'Promo Video', 'OVA', 'Special']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $opsiTipe): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <option
-                                        value="<?php echo e($opsiTipe); ?>"
-                                        <?php echo e(old('_form_mode') === 'edit' && old('tipe') === $opsiTipe ? 'selected' : ''); ?>
-
-                                    >
-                                        <?php echo e($opsiTipe); ?>
-
-                                    </option>
+                                    <option value="<?php echo e($opsiTipe); ?>" <?php echo e(old('_form_mode') === 'edit' && old('tipe') === $opsiTipe ? 'selected' : ''); ?>><?php echo e($opsiTipe); ?></option>
                                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             </select>
                         </div>
@@ -411,102 +282,44 @@
                             <select name="musim_rilis" id="editMusimInput" class="form-select" required>
                                 <option value="">Select Season</option>
                                 <?php $__currentLoopData = ['Winter', 'Spring', 'Summer', 'Fall']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $opsiMusim): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <option
-                                        value="<?php echo e($opsiMusim); ?>"
-                                        <?php echo e(old('_form_mode') === 'edit' && old('musim_rilis') === $opsiMusim ? 'selected' : ''); ?>
-
-                                    >
-                                        <?php echo e($opsiMusim); ?>
-
-                                    </option>
+                                    <option value="<?php echo e($opsiMusim); ?>" <?php echo e(old('_form_mode') === 'edit' && old('musim_rilis') === $opsiMusim ? 'selected' : ''); ?>><?php echo e($opsiMusim); ?></option>
                                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             </select>
                             <div class="form-text small" id="editSeasonPreview">Saved format: -</div>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Release Date (dd-mm-yyyy)</label>
-                            <input
-                                type="date"
-                                name="tahun_rilis"
-                                id="editTahunInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'edit' ? old('tahun_rilis') : ''); ?>"
-                                min="1990-01-01"
-                                max="2099-12-31"
-                                required
-                            >
+                            <input type="date" name="tahun_rilis" id="editTahunInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('tahun_rilis') : ''); ?>" min="1990-01-01" max="2099-12-31" required>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Main Genre</label>
-                            <input
-                                type="text"
-                                name="genre_utama"
-                                id="editGenreInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'edit' ? old('genre_utama') : ''); ?>"
-                                required
-                            >
+                            <input type="text" name="genre_utama" id="editGenreInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('genre_utama') : ''); ?>" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Adaptation Source</label>
-                            <input
-                                type="text"
-                                name="sumber_adaptasi"
-                                id="editSumberInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'edit' ? old('sumber_adaptasi') : ''); ?>"
-                                required
-                            >
+                            <input type="text" name="sumber_adaptasi" id="editSumberInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('sumber_adaptasi') : ''); ?>" required>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-8">
                             <label class="form-label small fw-semibold">Director</label>
-                            <input
-                                type="text"
-                                name="sutradara"
-                                id="editSutradaraInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'edit' ? old('sutradara') : ''); ?>"
-                                required
-                            >
+                            <input type="text" name="sutradara" id="editSutradaraInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('sutradara') : ''); ?>" required>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Episode Count</label>
-                            <input
-                                type="number"
-                                name="jumlah_episode"
-                                id="editEpisodeInput"
-                                class="form-control"
-                                value="<?php echo e(old('_form_mode') === 'edit' ? old('jumlah_episode') : ''); ?>"
-                                min="1"
-                                max="5000"
-                                required
-                            >
+                            <input type="number" name="jumlah_episode" id="editEpisodeInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit' ? old('jumlah_episode') : ''); ?>" min="1" max="5000" required>
                         </div>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">Replace Poster (Leave blank to keep current)</label>
-                        <input
-                            type="file"
-                            name="nama_file_gambar"
-                            id="editPosterInput"
-                            class="form-control"
-                            accept="image/jpeg,image/png,image/webp"
-                        >
+                        <input type="file" name="nama_file_gambar" id="editPosterInput" class="form-control" accept="image/jpeg,image/png,image/webp">
                         <div id="editPosterPreviewWrap" class="mt-2 <?php echo e(old('_form_mode') === 'edit' && old('_edit_poster') ? '' : 'd-none'); ?>">
-                            <img
-                                id="editPosterPreview"
-                                src="<?php echo e(old('_form_mode') === 'edit' ? old('_edit_poster') : ''); ?>"
-                                alt="Poster Preview"
-                                class="rounded border"
-                                style="height: 110px; object-fit: cover;"
-                            >
+                            <img id="editPosterPreview" src="<?php echo e(old('_form_mode') === 'edit' ? old('_edit_poster') : ''); ?>" alt="Poster Preview" class="rounded border" style="height: 110px; object-fit: cover;">
                         </div>
                     </div>
                 </div>

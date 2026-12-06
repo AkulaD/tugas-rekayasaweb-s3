@@ -8,12 +8,7 @@
         <p class="text-muted small mb-0">List of administrator accounts with access to the admin panel.</p>
     </div>
     <div>
-        <button
-            type="button"
-            class="btn btn-a1 btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"
-            data-bs-toggle="modal"
-            data-bs-target="#addUserModal"
-        >
+        <button type="button" class="btn btn-a1 btn-sm px-3 py-2 d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#addUserModal">
             <i class="bi bi-person-plus"></i>
             <span>Add User</span>
         </button>
@@ -42,13 +37,7 @@
             <div class="col-md-11">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
-                    <input
-                        type="text"
-                        id="searchUserInput"
-                        class="form-control"
-                        value="<?php echo e(request('search')); ?>"
-                        placeholder="Search user name or email..."
-                    >
+                    <input type="text" id="searchUserInput" class="form-control" value="<?php echo e(request('search')); ?>" placeholder="Search user name or email...">
                 </div>
             </div>
             <div class="col-md-1 text-end">
@@ -86,10 +75,7 @@
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <div
-                                        class="rounded-circle bg-primary bg-opacity-10 text-primary fw-bold d-flex align-items-center justify-content-center"
-                                        style="width: 34px; height: 34px; font-size: 0.85rem;"
-                                    >
+                                    <div class="rounded-circle bg-primary bg-opacity-10 text-primary fw-bold d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; font-size: 0.85rem;">
                                         <?php echo e($initial); ?>
 
                                     </div>
@@ -108,37 +94,17 @@
                             </td>
                             <td class="text-end pe-4">
                                 <div class="d-inline-flex gap-1">
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-1 btn-edit-user"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editUserModal"
-                                        data-url="<?php echo e(route('admin.users.update', $user->id)); ?>"
-                                        data-name="<?php echo e($user->name); ?>"
-                                        data-email="<?php echo e($user->email); ?>"
-                                    >
+                                    <button type="button" class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-1 btn-edit-user" data-bs-toggle="modal" data-bs-target="#editUserModal" data-url="<?php echo e(route('admin.users.update', $user->id)); ?>" data-name="<?php echo e($user->name); ?>" data-email="<?php echo e($user->email); ?>">
                                         <i class="bi bi-pencil-square"></i>
                                         <span>Edit</span>
                                     </button>
                                     <?php if($isCurrentAdmin): ?>
-                                        <button
-                                            type="button"
-                                            class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1"
-                                            disabled
-                                            title="Active account cannot be deleted"
-                                        >
+                                        <button type="button" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" disabled title="Active account cannot be deleted">
                                             <i class="bi bi-trash"></i>
                                             <span>Delete</span>
                                         </button>
                                     <?php else: ?>
-                                        <button
-                                            type="button"
-                                            class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 btn-delete-user"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#deleteUserModal"
-                                            data-url="<?php echo e(route('admin.users.destroy', $user->id)); ?>"
-                                            data-name="<?php echo e($user->name); ?>"
-                                        >
+                                        <button type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 btn-delete-user" data-bs-toggle="modal" data-bs-target="#deleteUserModal" data-url="<?php echo e(route('admin.users.destroy', $user->id)); ?>" data-name="<?php echo e($user->name); ?>">
                                             <i class="bi bi-trash"></i>
                                             <span>Delete</span>
                                         </button>
@@ -190,45 +156,19 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Full Name</label>
-                        <input
-                            type="text"
-                            name="name"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'create_user' ? old('name') : ''); ?>"
-                            placeholder="Example: Staff Admin"
-                            required
-                        >
+                        <input type="text" name="name" class="form-control" value="<?php echo e(old('_form_mode') === 'create_user' ? old('name') : ''); ?>" placeholder="Example: Staff Admin" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Email</label>
-                        <input
-                            type="email"
-                            name="email"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'create_user' ? old('email') : ''); ?>"
-                            placeholder="Example: staff@aipictures.com"
-                            required
-                        >
+                        <input type="email" name="email" class="form-control" value="<?php echo e(old('_form_mode') === 'create_user' ? old('email') : ''); ?>" placeholder="Example: staff@aipictures.com" required>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">Password (Minimum 6 characters)</label>
                         <div class="input-group">
-                            <input
-                                type="password"
-                                name="password"
-                                id="addUserPassword"
-                                class="form-control"
-                                placeholder="Enter password..."
-                                minlength="6"
-                                required
-                            >
-                            <button
-                                type="button"
-                                class="btn btn-outline-secondary toggle-password-btn"
-                                data-target="addUserPassword"
-                            >
+                            <input type="password" name="password" id="addUserPassword" class="form-control" placeholder="Enter password..." minlength="6" required>
+                            <button type="button" class="btn btn-outline-secondary toggle-password-btn" data-target="addUserPassword">
                                 <i class="bi bi-eye"></i>
                             </button>
                         </div>
@@ -269,44 +209,19 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Full Name</label>
-                        <input
-                            type="text"
-                            name="name"
-                            id="editUserNameInput"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'edit_user' ? old('name') : ''); ?>"
-                            required
-                        >
+                        <input type="text" name="name" id="editUserNameInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit_user' ? old('name') : ''); ?>" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Email</label>
-                        <input
-                            type="email"
-                            name="email"
-                            id="editUserEmailInput"
-                            class="form-control"
-                            value="<?php echo e(old('_form_mode') === 'edit_user' ? old('email') : ''); ?>"
-                            required
-                        >
+                        <input type="email" name="email" id="editUserEmailInput" class="form-control" value="<?php echo e(old('_form_mode') === 'edit_user' ? old('email') : ''); ?>" required>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold">New Password (Leave blank to keep current)</label>
                         <div class="input-group">
-                            <input
-                                type="password"
-                                name="password"
-                                id="editUserPassword"
-                                class="form-control"
-                                placeholder="Fill in if you want to change password..."
-                                minlength="6"
-                            >
-                            <button
-                                type="button"
-                                class="btn btn-outline-secondary toggle-password-btn"
-                                data-target="editUserPassword"
-                            >
+                            <input type="password" name="password" id="editUserPassword" class="form-control" placeholder="Fill in if you want to change password..." minlength="6">
+                            <button type="button" class="btn btn-outline-secondary toggle-password-btn" data-target="editUserPassword">
                                 <i class="bi bi-eye"></i>
                             </button>
                         </div>
