@@ -18,6 +18,10 @@
                 <i class="bi bi-calendar-event"></i>
                 <span>Events & News</span>
             </a>
+            <a href="<?php echo e(route('admin.profile.index')); ?>" class="nav-link <?php echo e(request()->routeIs('admin.profile.*') ? 'active' : ''); ?>">
+                <i class="bi bi-building"></i>
+                <span>Company Profile</span>
+            </a>
             <a href="<?php echo e(route('admin.users.index')); ?>" class="nav-link <?php echo e(request()->routeIs('admin.users.*') ? 'active' : ''); ?>">
                 <i class="bi bi-people"></i>
                 <span>Users</span>
@@ -61,6 +65,10 @@
             <a href="<?php echo e(route('admin.events.index')); ?>" class="nav-link <?php echo e(request()->routeIs('admin.events.*') ? 'active' : ''); ?>">
                 <i class="bi bi-calendar-event"></i>
                 <span>Events & News</span>
+            </a>
+            <a href="<?php echo e(route('admin.profile.index')); ?>" class="nav-link <?php echo e(request()->routeIs('admin.profile.*') ? 'active' : ''); ?>">
+                <i class="bi bi-building"></i>
+                <span>Company Profile</span>
             </a>
             <a href="<?php echo e(route('admin.users.index')); ?>" class="nav-link <?php echo e(request()->routeIs('admin.users.*') ? 'active' : ''); ?>">
                 <i class="bi bi-people"></i>

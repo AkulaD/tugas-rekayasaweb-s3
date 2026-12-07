@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ListworkSeeder::class,
             EventSeeder::class,
+            CompanyProfileSeeder::class,
         ]);
     }
 }

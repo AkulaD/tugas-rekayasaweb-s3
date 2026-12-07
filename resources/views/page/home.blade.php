@@ -26,10 +26,27 @@
             </div>
 
             <div class="poster-container">
-                <img src="{{ asset('images/Lycoris Recoil.jpg') }}" class="poster poster-1 shadow-lg rounded-3" alt="Poster 1">
-                <img src="{{ asset('images/Make Heroine ga Oosugiru!.jpg') }}" class="poster poster-2 shadow-lg rounded-3" alt="Poster 2">
-                <img src="{{ asset('images/High School Fleet Movie.jpg') }}" class="poster poster-3 shadow-lg rounded-3" alt="Poster 3">
-                <img src="{{ asset('images/Hachigatsu no Cinderella Nine PV.jpg') }}" class="poster poster-4 shadow-lg rounded-3" alt="Poster 4">
+                @php
+                    $fallbackPosters = [
+                        asset('images/Lycoris Recoil.jpg'),
+                        asset('images/Make Heroine ga Oosugiru!.jpg'),
+                        asset('images/High School Fleet Movie.jpg'),
+                        asset('images/Hachigatsu no Cinderella Nine PV.jpg'),
+                    ];
+                    $heroWorks = $works->filter(fn ($item) => !empty($item->nama_file_gambar))->take(4)->values();
+                @endphp
+                @for ($i = 0; $i < 4; $i++)
+                    @php
+                        $heroItem = $heroWorks->get($i);
+                        $heroPosterUrl = $heroItem
+                            ? (str_starts_with($heroItem->nama_file_gambar, 'http')
+                                ? $heroItem->nama_file_gambar
+                                : asset('images/' . basename($heroItem->nama_file_gambar)))
+                            : $fallbackPosters[$i];
+                        $heroPosterAlt = $heroItem ? $heroItem->judul_anime : 'Poster ' . ($i + 1);
+                    @endphp
+                    <img src="{{ $heroPosterUrl }}" class="poster poster-{{ $i + 1 }} shadow-lg rounded-3" alt="{{ $heroPosterAlt }}">
+                @endfor
             </div>
         </div>
     </div>
@@ -59,35 +76,54 @@
     <div class="py-5">
         <div class="row justify-content-center">
             <div class="col-12 col-lg-10">
-                <h4 class="fw-bold mb-4 border-start border-4 border-primary ps-3 text-uppercase">UPCOMING</h4>
-                
-                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-4 fade-in-up">
-                    <div class="row g-4 align-items-center">
-                        <div class="col-12 col-md-4 col-lg-3">
-                            <img src="{{ asset('images/msl4.png') }}"
-                                alt="Mashle: Sanma Taisou Shinkakusha Saishuu Shiken-hen"
-                                class="img-fluid rounded-3 shadow-sm w-100 object-fit-cover"
-                                style="max-height: 380px;">
-                        </div>
-                        
-                        <div class="col-12 col-md-8 col-lg-9 d-flex flex-column justify-content-between">
-                            <div>
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <span class="badge bg-primary px-3 py-2 rounded-pill">A-1 Pictures</span>
-                                    <span class="badge bg-dark px-3 py-2 rounded-pill">2027</span>
+                <h4 class="fw-bold mb-4 border-start border-4 border-primary ps-3 text-uppercase">NEW RELEASE</h4>
+
+                @if ($newRelease)
+                    @php
+                        $newReleasePoster = $newRelease->nama_file_gambar
+                            ? (str_starts_with($newRelease->nama_file_gambar, 'http')
+                                ? $newRelease->nama_file_gambar
+                                : asset('images/' . basename($newRelease->nama_file_gambar)))
+                            : asset('images/msl4.png');
+                        $releaseDate = \Carbon\Carbon::parse($newRelease->tahun_rilis);
+                    @endphp
+                    <div class="card border-0 shadow-sm p-3 p-md-4 rounded-4 fade-in-up">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-12 col-md-4 col-lg-3">
+                                <img src="{{ $newReleasePoster }}" alt="{{ $newRelease->judul_anime }}" class="img-fluid rounded-3 shadow-sm w-100 object-fit-cover" style="max-height: 380px;">
+                            </div>
+
+                            <div class="col-12 col-md-8 col-lg-9 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                        <span class="badge bg-primary px-3 py-2 rounded-pill">{{ $newRelease->tipe }}</span>
+                                        <span class="badge bg-dark px-3 py-2 rounded-pill">{{ $newRelease->musim_rilis }} {{ $releaseDate->format('Y') }}</span>
+                                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">{{ $newRelease->jumlah_episode }} Episodes</span>
+                                    </div>
+
+                                    <h4 class="fw-bold text-dark mb-1">
+                                        <a href="{{ route('project.detail', $newRelease->id) }}" class="text-decoration-none text-dark">{{ $newRelease->judul_anime }}</a>
+                                    </h4>
+                                    <p class="text-muted small mb-3">{{ $newRelease->genre_utama }} &bull; Release Date: {{ $releaseDate->format('d M Y') }}</p>
+                                    <hr class="my-3 text-secondary opacity-25">
+
+                                    <div class="row g-2 text-secondary small">
+                                        <div class="col-sm-6">
+                                            <span class="fw-semibold text-dark">Director:</span> {{ $newRelease->sutradara }}
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <span class="fw-semibold text-dark">Adaptation Source:</span> {{ $newRelease->sumber_adaptasi }}
+                                        </div>
+                                    </div>
                                 </div>
-                                
-                                <h4 class="fw-bold text-dark mb-1">Mashle: Sanma Taisou Shinkakusha Saishuu Shiken-hen</h4>
-                                <p class="text-muted small mb-3">Third season of Mashle</p>
-                                <hr class="my-3 text-secondary opacity-25">
-                                
-                                <p class="text-secondary lh-base mb-0" style="text-align: justify;">
-                                    Mashle: Season 3 (Sanma Taisou Shinkakusha Saishuu Shiken-hen) follows Mash Burnedead as he faces the Divine Visionary Final Exam, a fierce competition between three elite magic schools. While Mash relies on his muscle power to secure the title, the villainous organization Innocent Zero launches a full-scale assault to capture him. Produced by A-1 Pictures, the anime is scheduled to premiere in January 2027.
-                                </p>
                             </div>
                         </div>
                     </div>
-                </div>
+                @else
+                    <div class="card border-0 shadow-sm p-4 rounded-4 text-center text-muted">
+                        No anime release data available yet.
+                    </div>
+                @endif
             </div>
         </div>
     </div>

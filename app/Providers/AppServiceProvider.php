@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
 
             try {
-                if (!Schema::hasTable('users')) {
+                if (!Schema::hasTable('users') || !Schema::hasTable('company_profiles')) {
                     Artisan::call('migrate', ['--force' => true]);
                     Artisan::call('db:seed', ['--force' => true]);
                 }

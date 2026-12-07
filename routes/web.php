@@ -8,12 +8,18 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminEventController;
+use App\Http\Controllers\AdminCompanyProfileController;
+use App\Models\CompanyProfile;
 use App\Models\Event;
 
 Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/works', [ListworkController::class, 'index']);
-Route::get('/about', function () { return view('page.about'); });
+Route::get('/about', function () {
+    $profile = CompanyProfile::getCurrent();
+    return view('page.about', compact('profile'));
+});
+
 Route::get('/project', [ListworkController::class, 'index']);
 Route::get('/project/{id}', [ListworkController::class, 'show'])->name('project.detail');
 Route::get('/special', function () {
@@ -38,6 +44,9 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('/events', [AdminEventController::class, 'store'])->name('events.store');
     Route::put('/events/{id}', [AdminEventController::class, 'update'])->name('events.update');
     Route::delete('/events/{id}', [AdminEventController::class, 'destroy'])->name('events.destroy');
+
+    Route::get('/profile', [AdminCompanyProfileController::class, 'edit'])->name('profile.index');
+    Route::put('/profile', [AdminCompanyProfileController::class, 'update'])->name('profile.update');
 
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
